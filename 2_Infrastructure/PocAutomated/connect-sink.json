@@ -1,0 +1,30 @@
+{
+  "name": "sink-legacy-jdbc",
+  "config": {
+    "connector.class": "io.confluent.connect.jdbc.JdbcSinkConnector",
+    "connection.url": "jdbc:postgresql://postgres-legacy:5432/Db_OnPremise",
+    "connection.user": "postgres",
+    "connection.password": "clave",
+    "topics": "cdc.public.cliente",
+    "table.name.format": "customers",
+    "auto.create": "false",
+    "auto.evolve": "false",
+    
+    "insert.mode": "upsert",
+    "delete.enabled": "true",
+    
+    "pk.mode": "record_key",
+    "pk.fields": "id",
+    
+    "transforms": "unwrap,RenameKey,RenameValue",
+    
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    
+    "transforms.RenameKey.type": "org.apache.kafka.connect.transforms.ReplaceField$Key",
+    "transforms.RenameKey.renames": "id_cliente:id",
+    
+    "transforms.RenameValue.type": "org.apache.kafka.connect.transforms.ReplaceField$Value",
+    "transforms.RenameValue.renames": "id_cliente:id,razon_social:business_name,saldo_actual:total_balance"
+  }
+}

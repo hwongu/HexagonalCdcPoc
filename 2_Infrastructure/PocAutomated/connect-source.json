@@ -1,0 +1,15 @@
+{
+  "name": "source-cloud-debezium",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres-cloud",
+    "database.port": "5432",
+    "database.user": "postgres",
+    "database.password": "clave",
+    "database.dbname": "Db_Cloud",
+    "topic.prefix": "cdc",
+    "table.include.list": "public.cliente",
+    "plugin.name": "pgoutput",
+    "tombstones.on.delete": "true"
+  }
+}
